@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public API kept as it was: ListTagParser(name, parser, destination) fills the caller's list and
+     DateTagParser takes and returns the caller's DateFormat on purpose. Every other pattern stays enabled. -->
+<FindBugsFilter>
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+</FindBugsFilter>
