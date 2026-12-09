@@ -1,0 +1,30 @@
+<settings>
+  <offline>false</offline>
+
+  <servers>
+    <server>
+      <id>internal-releases</id>
+      <username>ci-user</username>
+      <password>example-not-a-real-password</password>
+    </server>
+    <server>
+      <id>internal-snapshots</id>
+      <username>ci-user</username>
+      <password>example-not-a-real-password</password>
+    </server>
+  </servers>
+
+  <mirrors>
+    <mirror>
+      <id>example-mirror</id>
+      <name>Example mirror</name>
+      <url>https://mirror.example.org/maven2</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+    <mirror>
+      <id>other-mirror</id>
+      <url>https://other.example.org/central/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>
