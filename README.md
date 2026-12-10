@@ -100,6 +100,10 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 - Dependabot proposes weekly updates for Maven and GitHub Actions, with a 3-day cooldown (7 days for Maven majors).
 - No binaries are committed.
 
+## Documentation
+
+[AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
