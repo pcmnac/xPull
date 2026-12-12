@@ -18,3 +18,5 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 - `Attributes` helpers, `Tag.inNamespace` and namespace-aware `SafeParsers` overloads, `Tag.localDate` and `Tag.instant`.
 - `XPull.parse` moves to the root element when the parser has not started.
+- A documentation site (concepts, recipes, API, Android, architecture, comparison, security, FAQ) with generated `llms.txt`/`llms-full.txt`,
+  an agent skill and Copilot instructions ([ADR 0007](docs/adr/0007-documentation-site-and-ai-files.md)).

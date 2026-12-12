@@ -13,3 +13,4 @@ To add one: copy the last file, use the next number (`NNNN-short-title.md`), set
 | [0004](./0004-ci-and-security-scanning.md) | CI and security scanning | Accepted |
 | [0005](./0005-redesigned-api-immutable-tags-and-result.md) | A redesigned API: immutable tags, a `Result`, explicit order and paths | Accepted |
 | [0006](./0006-coordinates-java-17-and-maven-central.md) | Coordinates `io.github.pcmnac:xpull`, package, Java 17 | Accepted |
+| [0007](./0007-documentation-site-and-ai-files.md) | Documentation site with generated AI files | Accepted |

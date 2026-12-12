@@ -144,9 +144,7 @@ public final class XPull {
         Objects.requireNonNull(tag, "tag");
         String[] segments = tag.path().split("/");
         byName
-            .computeIfAbsent(
-                (tag.namespace() == null ? "" : tag.namespace()) + "|" + segments[0],
-                k -> new ArrayList<>())
+            .computeIfAbsent(key(tag, segments, 0), k -> new ArrayList<>())
             .add(new Decl(tag, segments, 0));
       }
       return fromGroups(byName);
@@ -157,8 +155,8 @@ public final class XPull {
       for (List<Decl> group : groups.values()) {
         Decl first = group.get(0);
         String name = first.segments[first.at];
-        String namespace = first.tag.namespace();
         boolean leaf = first.at == first.segments.length - 1;
+        String namespace = leaf ? first.tag.namespace() : null;
         if (leaf) {
           if (group.size() > 1) {
             throw new IllegalArgumentException("tag declared twice: " + first.tag);
@@ -175,17 +173,19 @@ public final class XPull {
             required |= d.tag.isRequired();
             Decl next = new Decl(d.tag, d.segments, d.at + 1);
             deeper
-                .computeIfAbsent(
-                    (d.tag.namespace() == null ? "" : d.tag.namespace())
-                        + "|"
-                        + next.segments[next.at],
-                    k -> new ArrayList<>())
+                .computeIfAbsent(key(d.tag, d.segments, d.at + 1), k -> new ArrayList<>())
                 .add(next);
           }
           level.slots.add(new Slot(name, namespace, null, fromGroups(deeper), required));
         }
       }
       return level;
+    }
+
+    /** Slots are grouped by segment name, plus the namespace for the last segment of a path. */
+    private static String key(Tag<?> tag, String[] segments, int at) {
+      boolean last = at == segments.length - 1;
+      return (last && tag.namespace() != null ? tag.namespace() : "") + "|" + segments[at];
     }
 
     /** The index of the slot for the element the parser is on, or -1. */

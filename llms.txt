@@ -1,0 +1,21 @@
+# xPull
+
+> Declarative XML reading for Java on top of XmlPullParser, for Android and the JVM. Declare immutable Tag constants, call XPull.parse(parser, tags...), read values from a Result. Streaming, no runtime dependencies, Java 17+, Maven Central `io.github.pcmnac:xpull`, MIT licensed.
+
+## Documentation
+
+- [Documentation site](https://pcmnac.github.io/xPull/): the same content as below, with diagrams; `llms-full.txt` there has every page in one file.
+- [README](https://raw.githubusercontent.com/pcmnac/xPull/main/README.md): install and a 30-second example.
+- [Agent skill](https://raw.githubusercontent.com/pcmnac/xPull/main/skills/xpull/SKILL.md): a compact guide with the rules that are easy to get wrong.
+- [Use with AI assistants](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/ai.md): rules to paste into a project.
+- [Concepts](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/concepts.md): tags, results, matching, order, paths, namespaces.
+- [Recipes](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/recipes.md): attributes, namespaces, sequence, errors, big documents.
+- [Comparison](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/comparison.md): xPull versus raw XmlPullParser, StAX, SAX, DOM, JAXB.
+- [Security](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/security.md): XXE, entity expansion, size limits.
+- [FAQ and limitations](https://raw.githubusercontent.com/pcmnac/xPull/main/docs/faq.md)
+- [Tested examples](https://raw.githubusercontent.com/pcmnac/xPull/main/src/test/java/io/github/pcmnac/xpull/RecipesTest.java): the code quoted in the docs, compiled and run by CI.
+
+## Project
+
+- [Source](https://github.com/pcmnac/xPull)
+- [Maven Central](https://central.sonatype.com/artifact/io.github.pcmnac/xpull)

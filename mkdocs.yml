@@ -1,0 +1,71 @@
+site_name: xPull
+site_description: Declarative XML reading for Java on top of XmlPullParser, for Android and the JVM.
+site_url: https://pcmnac.github.io/xPull/
+repo_url: https://github.com/pcmnac/xPull
+repo_name: pcmnac/xPull
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+site_dir: _site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_javascript:
+  - javascripts/mermaid.min.js
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Recipes: recipes.md
+  - API reference: api.md
+  - Android: android.md
+  - Architecture: architecture.md
+  - Comparison: comparison.md
+  - Use with AI assistants: ai.md
+  - Security: security.md
+  - FAQ and limitations: faq.md
+  - Migrating from 0.1: migration.md
+  - Decisions:
+      - adr/README.md
+      - adr/0001-android-project-to-plain-maven-library.md
+      - adr/0002-maven-wrapper-exact-versions-and-enforcer.md
+      - adr/0003-library-never-creates-a-parser-safeparsers.md
+      - adr/0004-ci-and-security-scanning.md
+      - adr/0005-redesigned-api-immutable-tags-and-result.md
+      - adr/0006-coordinates-java-17-and-maven-central.md
+      - adr/0007-documentation-site-and-ai-files.md

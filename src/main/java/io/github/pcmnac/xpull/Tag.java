@@ -106,7 +106,8 @@ public final class Tag<T> {
   }
 
   /**
-   * The same tag, matching only elements in this namespace URI. The parser must have namespace
+   * The same tag, matching only elements in this namespace URI. For a path, it applies to the last
+   * element (the wrappers match by name in any namespace). The parser must have namespace
    * processing on (see {@link SafeParsers#newParser(java.io.Reader, boolean)}). Without a namespace
    * a tag matches by name in any namespace.
    */

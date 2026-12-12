@@ -116,7 +116,9 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Documentation
 
-[AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records),
+The [documentation site](https://pcmnac.github.io/xPull/) has concepts, recipes, an API reference, an Android guide, a comparison with
+StAX/SAX/DOM/JAXB and a security page; [llms.txt](./llms.txt) and the [agent skill](./skills/xpull/SKILL.md) are for AI assistants.
+Also: [AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records),
 [the migration from 0.1](docs/migration.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License

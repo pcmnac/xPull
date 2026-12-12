@@ -12,6 +12,9 @@
   `ReadmeExampleTest`); `test/Samples.java` holds the fixtures; `src/test/resources/samples/` has sample XML.
 - `.mvn/wrapper/`: Maven wrapper (distribution and jar pinned by SHA-256).
 - `.github/workflows/`: `ci.yml` (`./mvnw -B -ntp verify` on Java 17 and 21, dependency review) and `codeql.yml`.
+- `docs/`: the Zensical site (`mkdocs.yml`); code blocks in `docs/recipes.md` must equal the regions of `RecipesTest`
+  (`python3 scripts/check-snippets.py --write`). `scripts/build-ai-files.py` generates llms.txt and friends at build time.
+- `skills/xpull/SKILL.md`, `llms.txt`, `.github/copilot-instructions.md`: AI-facing summaries; keep them in step with the API.
 - `docs/adr/`: decision records.
 
 ## Commands

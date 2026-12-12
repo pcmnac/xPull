@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="t d">
+  <title id="t">Matching children with tags</title>
+  <desc id="d">Of the children of the root element, only the direct children that match a declared tag are read. A same-named element nested inside another child, and unknown children, are skipped.</desc>
+  <rect width="900" height="250" rx="16" fill="#0f1b33"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">
+    <text x="40" y="44" fill="#9fb0d8">&lt;channel&gt;</text>
+    <rect x="70" y="58" width="360" height="32" rx="6" fill="#16264a" stroke="#2fb37a" stroke-width="2"/>
+    <text x="84" y="80" fill="#e8eefc">&lt;title&gt;Feed&lt;/title&gt;</text>
+    <text x="450" y="80" fill="#7be3b5" font-family="system-ui, sans-serif" font-size="14">matches Tag.text("title")</text>
+    <rect x="70" y="100" width="360" height="74" rx="6" fill="#16264a" stroke="#3a5aa8" stroke-width="2"/>
+    <text x="84" y="122" fill="#e8eefc">&lt;image&gt;</text>
+    <text x="100" y="144" fill="#9fb0d8">&lt;title&gt;Logo&lt;/title&gt;</text>
+    <text x="84" y="166" fill="#e8eefc">&lt;/image&gt;</text>
+    <text x="450" y="126" fill="#c8d3ec" font-family="system-ui, sans-serif" font-size="14">unknown child: skipped with everything inside,</text>
+    <text x="450" y="146" fill="#c8d3ec" font-family="system-ui, sans-serif" font-size="14">so this title is not mistaken for the feed's</text>
+    <rect x="70" y="184" width="360" height="32" rx="6" fill="#16264a" stroke="#2fb37a" stroke-width="2"/>
+    <text x="84" y="206" fill="#e8eefc">&lt;item&gt;...&lt;/item&gt;</text>
+    <text x="450" y="206" fill="#7be3b5" font-family="system-ui, sans-serif" font-size="14">matches Tag.list(Tag.of("item", ...))</text>
+    <text x="40" y="238" fill="#9fb0d8">&lt;/channel&gt;</text>
+  </g>
+</svg>
