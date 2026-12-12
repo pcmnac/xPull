@@ -1,6 +1,6 @@
 # 0002. Maven wrapper, exact versions and the enforcer
 
-- Status: Accepted
+- Status: Accepted (the Java 21 baseline is superseded by 0006)
 - Date: 2026-12-09
 
 ## Context
