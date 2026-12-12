@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="t d">
+  <title id="t">xPull</title>
+  <desc id="d">An XML document is read forward by an XmlPullParser. xPull matches its child elements with the tags you declared and returns typed values in a Result.</desc>
+  <rect width="900" height="280" rx="16" fill="#0f1b33"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="40" y="62" fill="#8ba6e6" font-size="34" font-weight="700">xPull</text>
+    <text x="40" y="94" fill="#c8d3ec" font-size="16">Declarative XML reading on top of XmlPullParser.</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="40" y="128" width="250" height="120" rx="10" fill="#16264a" stroke="#3a5aa8" stroke-width="2"/>
+    <text x="56" y="154" fill="#9fb0d8">&lt;library&gt;</text>
+    <text x="72" y="176" fill="#e8eefc">&lt;name&gt;City&lt;/name&gt;</text>
+    <text x="72" y="198" fill="#e8eefc">&lt;book id="1"&gt;...&lt;/book&gt;</text>
+    <text x="72" y="220" fill="#e8eefc">&lt;book id="2"&gt;...&lt;/book&gt;</text>
+    <text x="56" y="240" fill="#9fb0d8">&lt;/library&gt;</text>
+    <g stroke="#8ba6e6" stroke-width="2" fill="none"><path d="M296 188 H356"/><path d="M348 180 L358 188 L348 196"/></g>
+    <rect x="360" y="128" width="200" height="120" rx="10" fill="#22304f" stroke="#8ba6e6" stroke-width="2"/>
+    <text x="460" y="162" fill="#ffffff" text-anchor="middle" font-weight="700">XPull.parse</text>
+    <text x="460" y="190" fill="#9fb0d8" text-anchor="middle" font-size="13">Tag.text("name")</text>
+    <text x="460" y="210" fill="#9fb0d8" text-anchor="middle" font-size="13">Tag.list(book)</text>
+    <g stroke="#8ba6e6" stroke-width="2" fill="none"><path d="M566 188 H626"/><path d="M618 180 L628 188 L618 196"/></g>
+    <rect x="630" y="128" width="230" height="120" rx="10" fill="#16264a" stroke="#2fb37a" stroke-width="2"/>
+    <text x="646" y="154" fill="#7be3b5" font-weight="700">Result</text>
+    <text x="646" y="180" fill="#e8eefc">get(NAME)  &#8594; "City"</text>
+    <text x="646" y="202" fill="#e8eefc">get(BOOKS) &#8594; [Book, Book]</text>
+    <text x="646" y="226" fill="#9fb0d8" font-size="12">immutable tags, streaming</text>
+  </g>
+</svg>
