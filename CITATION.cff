@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use xPull, please cite it as below.
+title: xPull
+type: software
+abstract: Declarative XML reading for Java on top of XmlPullParser, for Android and the JVM.
+authors:
+  - family-names: Coutinho
+    given-names: Paulo
+repository-code: https://github.com/pcmnac/xPull
+url: https://pcmnac.github.io/xPull/
+license: MIT
+version: 0.2.0
+date-released: 2026-12-12
+keywords: [xml, xmlpull, android, java, parser]
