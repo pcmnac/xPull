@@ -1,5 +1,13 @@
 # xPull
 
+<p align="center"><img src="docs/images/hero.svg" alt="xPull: declare the tags, get typed values" width="100%"></p>
+
+[![CI](https://github.com/pcmnac/xPull/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/xPull/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/xpull)](https://central.sonatype.com/artifact/io.github.pcmnac/xpull)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Java 17+](https://img.shields.io/badge/java-17%2B-blue.svg)
+![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
+
 **Declarative XML reading for Java, on top of XmlPullParser.** You declare the tags you expect, mark some as required, and `XPull.parse`
 turns the children of an element into typed values, instead of writing the usual `next()` / `getName()` / `nextText()` loop by hand.
 It streams, so memory stays flat for big documents. It works wherever an `XmlPullParser` exists: Android (built in) and the JVM
@@ -54,7 +62,7 @@ This is the code of [`ReadmeExampleTest`](src/test/java/io/github/pcmnac/xpull/R
 
 ## Install
 
-On Maven Central once 0.2.0 is released; until then build from source (`./mvnw install`):
+On Maven Central:
 
 ```xml
 <dependency>

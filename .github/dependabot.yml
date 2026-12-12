@@ -44,3 +44,41 @@ updates:
       prefix: '⬆️'
     labels:
       - 'dependencies'
+
+  # The standalone JMH project in benchmarks/ (exact versions as well).
+  - package-ecosystem: 'maven'
+    directory: '/benchmarks'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+    groups:
+      minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+    commit-message:
+      prefix: '⬆️'
+    labels:
+      - 'dependencies'
+
+  # Documentation site tooling (Zensical); requirements-docs.txt is hash-pinned (pip-compile --generate-hashes).
+  - package-ecosystem: 'pip'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
+    groups:
+      docs-tooling:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: '⬆️'
+    labels:
+      - 'dependencies'

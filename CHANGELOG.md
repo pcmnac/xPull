@@ -5,6 +5,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Changed
 
 - **Breaking, a redesigned API** ([ADR 0005](docs/adr/0005-redesigned-api-immutable-tags-and-result.md), [migration notes](docs/migration.md)):

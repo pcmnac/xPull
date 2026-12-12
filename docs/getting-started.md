@@ -2,7 +2,7 @@
 
 ## Install
 
-On Maven Central (from 0.2.0):
+On Maven Central:
 
 ```xml
 <dependency>
