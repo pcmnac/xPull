@@ -14,6 +14,8 @@
 - `.github/workflows/`: `ci.yml` (`./mvnw -B -ntp verify` on Java 17 and 21, dependency review) and `codeql.yml`.
 - `docs/`: the Zensical site (`mkdocs.yml`); code blocks in `docs/recipes.md` must equal the regions of `RecipesTest`
   (`python3 scripts/check-snippets.py --write`). `scripts/build-ai-files.py` generates llms.txt and friends at build time.
+- `benchmarks/`: standalone JMH project (see its README); CI only compiles it. `-Pmutation` runs PIT (weekly in `mutation.yml`).
+  JaCoCo gates `verify` at 95% lines / 90% branches; jqwik properties are in `XPullPropertiesTest`.
 - `skills/xpull/SKILL.md`, `llms.txt`, `.github/copilot-instructions.md`: AI-facing summaries; keep them in step with the API.
 - `docs/adr/`: decision records.
 
