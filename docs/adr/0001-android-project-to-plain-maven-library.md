@@ -1,6 +1,6 @@
 # 0001. From an Android Eclipse project to a plain Maven library
 
-- Status: Accepted
+- Status: Accepted (the package names and coordinates are superseded by 0006)
 - Date: 2026-12-09
 
 ## Context

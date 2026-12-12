@@ -2,7 +2,7 @@
 
 ## Setup
 
-Requires JDK 21 or newer. Use the Maven wrapper (`./mvnw`); it downloads Maven and verifies its checksum.
+Requires JDK 17 or newer (CI runs 17 and 21). Use the Maven wrapper (`./mvnw`); it downloads Maven and verifies its checksum.
 
 ## Check before a PR
 
@@ -21,7 +21,9 @@ Run `./mvnw spotless:apply` to fix formatting.
 
 ## Commits
 
-Short, imperative messages; the history uses prefixes such as `build:`, `feat:`, `test:`, `ci:`, `docs:`. Dependabot uses `⬆️`.
+Commit messages and PR titles (squash merges use the PR title) follow the style of the other repositories:
+`<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after the colon, no trailing period; the scope is optional.
+See the table in [AGENTS.md](./AGENTS.md). Dependabot uses `⬆️`.
 
 ## Dependencies
 

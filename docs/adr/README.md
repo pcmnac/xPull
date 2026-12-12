@@ -11,3 +11,5 @@ To add one: copy the last file, use the next number (`NNNN-short-title.md`), set
 | [0002](./0002-maven-wrapper-exact-versions-and-enforcer.md) | Maven wrapper, exact versions and the enforcer | Accepted |
 | [0003](./0003-library-never-creates-a-parser-safeparsers.md) | The library never creates a parser; `SafeParsers` for untrusted XML | Accepted |
 | [0004](./0004-ci-and-security-scanning.md) | CI and security scanning | Accepted |
+| [0005](./0005-redesigned-api-immutable-tags-and-result.md) | A redesigned API: immutable tags, a `Result`, explicit order and paths | Accepted |
+| [0006](./0006-coordinates-java-17-and-maven-central.md) | Coordinates `io.github.pcmnac:xpull`, package, Java 17 | Accepted |

@@ -1,92 +1,106 @@
 # xPull
 
-**Intelligent pulling API for XML parsing.** A small Java library on top of the
-[XmlPullParser](http://www.xmlpull.org/) API (`org.xmlpull.v1`) that lets you declare the tags you expect, in order, mark some of them
-as required, and have each one turned into a typed value, instead of writing the usual `next()` / `getName()` / `nextText()` loop
-by hand. It started as an Android library (the XmlPullParser API is part of Android) and has no other dependency.
+**Declarative XML reading for Java, on top of XmlPullParser.** You declare the tags you expect, mark some as required, and `XPull.parse`
+turns the children of an element into typed values, instead of writing the usual `next()` / `getName()` / `nextText()` loop by hand.
+It streams, so memory stays flat for big documents. It works wherever an `XmlPullParser` exists: Android (built in) and the JVM
+(with [kxml2](https://kxml.sourceforge.net/) or another implementation). Java 17+, no runtime dependency.
 
-It is not published to Maven Central; build it from source (below).
+> **Status: early release (0.x).** The API was redesigned in 0.2.0 (see [the migration notes](docs/migration.md)) and may still change
+> before 1.0. It is a small tool, and it is not meant to become an object mapper.
 
-## Requirements
+## 30 seconds
 
-- JDK 21 or newer to build. The code itself uses only plain Java.
-- An `XmlPullParser` implementation at run time: built into Android; on a plain JVM add one such as
-  [kxml2](https://kxml.sourceforge.net/) (the tests use `net.sf.kxml:kxml2`). The API jar (`xmlpull:xmlpull`) is a `provided` dependency
-  of this library, so it is not forced on Android projects.
-
-## Build
-
-```sh
-./mvnw -B -ntp verify    # enforcer, compile, tests, jar, Spotless check, SpotBugs
-./mvnw -B -ntp install   # install into your local Maven repository (groupId com.github.pcmnac, artifactId xpull)
-```
-
-The Maven wrapper downloads Maven itself and verifies it against the checksums in `.mvn/wrapper/maven-wrapper.properties`.
-
-## Usage
-
-Declare a `Tag` per child element you want, with a parser for its content, and let `XPull.parse` walk the document. For nested
-objects write a `BaseTagParser` that runs `XPull.parse` again on its own children. This is the code of
-[`ReadmeExampleTest`](src/test/java/com/google/code/xpull/ReadmeExampleTest.java), which runs in CI:
+Declare tags once, as constants. They are immutable, so they are reusable and thread-safe. Values come back in a `Result`.
 
 ```java
-// The parser for one <book>: title is required, year is optional.
-class BookParser extends BaseTagParser<Book> {
-  @Override
-  protected Book doParse(XmlPullParser parser) throws XmlPullParserException, IOException {
-    StringTag title = new StringTag("title", true); // required
-    IntTag year = new IntTag("year"); // optional
+// The model and its tags: title is required, year is optional.
+record Book(String title, int year) {}
 
-    XPull.parse(parser, new Tag<?>[] {title, year}); // tags are read in this order
+static final Tag<String> TITLE = Tag.text("title").required();
+static final Tag<Integer> YEAR = Tag.integer("year");
 
-    return new Book(title.val(), year.val() == null ? 0 : year.val());
-  }
-}
-
-// Reading <library><name>City</name><book>...</book><book>...</book></library>
-XmlPullParser parser = SafeParsers.newParser(new StringReader(xml));
-parser.nextTag(); // XPull starts on the root START_TAG
-
-Tag<String> name = new Tag<String>("name", new StringTagParser(), true);
-ListTag<Book> books = new ListTag<Book>(new Tag<Book>("book", new BookParser()));
-XPull.parse(parser, new Tag<?>[] {name, books});
-
-String libraryName = name.val();
-List<Book> list = books.val();
+static final Tag<String> NAME = Tag.text("name").required();
+static final Tag<List<Book>> BOOKS =
+    Tag.list(
+        Tag.of(
+            "book",
+            parser -> {
+              Result r = XPull.parse(parser, TITLE, YEAR);
+              return new Book(r.get(TITLE), r.get(YEAR) == null ? 0 : r.get(YEAR));
+            }));
 ```
 
-More samples, as tests: a Maven `settings.xml` and an RSS feed ([`SamplesTest`](src/test/java/com/google/code/xpull/SamplesTest.java)).
+```java
+// Reading <library><name>City</name><book>...</book><book>...</book></library>
+XmlPullParser parser = SafeParsers.newParser(new StringReader(xml));
+Result library = XPull.parse(parser, NAME, BOOKS);
+
+String name = library.get(NAME);
+List<Book> books = library.get(BOOKS);
+```
+
+This is the code of [`ReadmeExampleTest`](src/test/java/io/github/pcmnac/xpull/ReadmeExampleTest.java), which runs in CI.
+
+## What it gives you
+
+- **Typed values.** `Tag.text`, `integer`, `longValue`, `bool`, `date`, `localDate`, `instant`, or your own `TagParser` for nested objects.
+- **Required tags and lists.** `.required()`, `Tag.list(...)`; a missing required tag is an `XPullException` that says where (line and column).
+- **Order is your choice.** `Order.ANY` (default) matches children in any order; `Order.SEQUENCE` makes the declaration order part of the contract.
+- **Paths.** `Tag.text("servers/server/id")` enters the wrappers and skips everything else; only direct children are matched at each step.
+- **Attributes.** `Attributes.require(parser, "id")`, `getInt`, `getBoolean`... from inside a tag parser.
+- **Namespaces.** `Tag.text("title").inNamespace("http://purl.org/dc/elements/1.1/")` with a namespace-aware parser.
+- **Safe by default.** `SafeParsers` creates parsers with DOCTYPE processing off (no XXE); see [Security](#security).
+- **One exception to catch.** `XPullException` is an `XmlPullParserException`, so malformed XML and a document that does not fit are handled together.
+
+## Install
+
+On Maven Central once 0.2.0 is released; until then build from source (`./mvnw install`):
+
+```xml
+<dependency>
+  <groupId>io.github.pcmnac</groupId>
+  <artifactId>xpull</artifactId>
+  <version>0.2.0</version>
+</dependency>
+```
+
+`xmlpull:xmlpull` (the API jar) is a `provided` dependency: Android supplies it. On a plain JVM add the API and an implementation:
+
+```xml
+<dependency><groupId>xmlpull</groupId><artifactId>xmlpull</artifactId><version>1.1.3.4a</version></dependency>
+<dependency><groupId>net.sf.kxml</groupId><artifactId>kxml2</artifactId><version>2.3.0</version></dependency>
+```
+
+## More samples, as tests
+
+A Maven `settings.xml` and an RSS feed ([`SamplesTest`](src/test/java/io/github/pcmnac/xpull/SamplesTest.java)), attributes
+([`AttributesTest`](src/test/java/io/github/pcmnac/xpull/AttributesTest.java)) and every rule below
+([`XPullTest`](src/test/java/io/github/pcmnac/xpull/XPullTest.java)).
 
 ### Behavior worth knowing (all covered by tests)
 
-- Tags are matched **in the declared order**: after a tag matches, earlier ones are no longer searched. Unknown elements are skipped.
-- A required tag that never shows up makes `XPull.parse` throw `RuntimeException("Missing required tag: <name>")`.
-- Malformed or truncated XML surfaces as the parser's `XmlPullParserException`; calling `parse` when the parser is not on a start tag
-  throws `XmlPullParserException("START TAG expected")`.
-- Number and date parsers fail on bad text (`NumberFormatException`; `RuntimeException` wrapping `ParseException`).
-  `BooleanTagParser` accepts `true`, `1` and `on` (case-insensitive for `on`).
-- `ListTagParser` collects every matching child; `ITagHandler` callbacks receive each parsed value.
-
-## Design notes
-
-- `XPull` is the engine; `Tag<T>` couples an element name, an `ITagParser<T>` and a required flag. `parser/*TagParser` classes read
-  the content (`String`, `Integer`, `Long`, `Boolean`, `Date`, `List`); `tag/*Tag` classes are conveniences that build the matching `Tag`.
-- The library works on a streaming `XmlPullParser`, so memory stays flat for big documents.
-- The original Android demo app (an RSS and a Maven `settings.xml` reader) was removed with its Eclipse/ADT files and committed jars;
-  its pure-Java model classes live on as test fixtures under `src/test`.
+- Only the **direct children** of the element are matched, and unknown children are skipped with everything inside them. Use a path
+  (`"channel/item"`) to reach deeper.
+- With `Order.ANY`, a single tag that appears twice keeps the **last** value; a list collects all of them.
+- With `Order.SEQUENCE`, once a tag matched, the tags declared before it are no longer searched, and the search never jumps over a required tag.
+- `XPull.parse` starts on the root element when the parser has not started, and leaves the parser on that element's end tag. Elements
+  parsed by your `TagParser` must also end on their end tag (`parser.nextText()` and `XPull.parse` do).
+- A required tag that is absent: `XPullException("Missing required tag: <path> in <element> (line 3, column 10)")`. A bad number or date:
+  an `XPullException` whose cause is the `NumberFormatException` or `ParseException`. Malformed or truncated XML: the parser's `XmlPullParserException`.
+- Number, boolean and date values ignore surrounding whitespace. `bool` is true for `true`, `1` and `on` (case-insensitive). Dates are parsed strictly.
 
 ## Security
 
-xPull never creates an XML parser; it reads from the one you pass in, so the hardening of that parser is yours to set.
+xPull never creates an XML parser unless you ask `SafeParsers` for one; otherwise it reads from the one you pass in, so its hardening is yours to set.
 For untrusted XML use `SafeParsers`:
 
-- `SafeParsers.newParser(Reader)` / `newParser(InputStream, encoding)` create a parser with DOCTYPE processing, validation and
-  namespace processing turned off. `SafeParsers.harden(parser)` does the same for a parser you made (for example
-  Android's `Xml.newPullParser()`); call it before `setInput`.
+- `SafeParsers.newParser(Reader)` / `newParser(InputStream, encoding)` create a parser with DOCTYPE processing and validation turned off
+  (add `true` as the last argument for namespace processing). `SafeParsers.harden(parser)` does the same for a parser you made (for
+  example Android's `Xml.newPullParser()`); call it before `setInput`.
 - `XxeTest` checks that, with kxml2, an external entity such as `<!ENTITY xxe SYSTEM "file:///...">` is not resolved (parsing fails and
   the file content never appears) and that internal entities are not expanded. This is a property of the parser implementation plus
-  the features above: if you use another implementation, check what it does with a DOCTYPE.
-- Parsers read the whole value of a tag into memory (`nextText`); limit the size of the input you accept.
+  the features above: with another implementation, check what it does with a DOCTYPE.
+- Text values are read fully into memory (`nextText`); limit the size of the input you accept.
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
@@ -102,7 +116,8 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Documentation
 
-[AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+[AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records),
+[the migration from 0.1](docs/migration.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
