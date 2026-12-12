@@ -1,5 +1,18 @@
 # FAQ and limitations
 
+**How fast is it?** Close to the loop it replaces, because the parser is where the time goes. JMH on a feed of 1,000 items
+(`benchmarks/`, JDK 21, kxml2, a modest 4-core machine, so read the ratios, not the absolutes):
+
+| | 10 items | 1,000 items |
+|---|---|---|
+| parser alone, no extraction | 46 µs | 1,248 µs |
+| hand-written loop | 44 µs | 1,274 µs |
+| xPull | 51 µs | 1,613 µs |
+
+xPull cost about 25% more than the hand-written loop here, for reading each item with a nested `XPull.parse` (declaration matching,
+a `Result` per item). If that matters for a hot path, read the items with a plain `TagParser` instead of a nested parse. Run
+`benchmarks/` yourself before deciding.
+
 **Is it thread-safe?** Tags are immutable, so declared tags can be shared by any number of threads, and `XPull` keeps no state between
 calls. A *parser* is not thread-safe: use one per document and thread. A `TagParser` you write is as thread-safe as what it touches.
 
