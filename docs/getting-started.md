@@ -8,12 +8,12 @@ On Maven Central:
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>xpull</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
 ```groovy
-implementation 'io.github.pcmnac:xpull:0.2.0'
+implementation 'io.github.pcmnac:xpull:1.0.0'
 ```
 
 xPull needs Java 17 or newer. The `XmlPullParser` API jar (`xmlpull:xmlpull`) is a `provided` dependency, so it is not forced on you.

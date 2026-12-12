@@ -9,9 +9,8 @@ the document is still read once, forward, with flat memory.
 It works wherever an `XmlPullParser` exists: **Android** (built in) and the **JVM** (with kxml2 or another implementation). Java 17+,
 no runtime dependency, MIT licensed.
 
-!!! note "Status: early release (0.x)"
-    The API was redesigned in 0.2.0 ([migration notes](migration.md)) and may still change before 1.0. xPull is a small tool and is not
-    meant to become an object mapper.
+!!! note "Status: stable (1.0)"
+    The public API follows [Semantic Versioning](https://semver.org/): no breaking change before 2.0. It was redesigned for 1.0 ([migration notes](migration.md)). xPull is a small tool and is not meant to become an object mapper.
 
 ## 30 seconds
 

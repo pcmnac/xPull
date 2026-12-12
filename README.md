@@ -13,8 +13,9 @@ turns the children of an element into typed values, instead of writing the usual
 It streams, so memory stays flat for big documents. It works wherever an `XmlPullParser` exists: Android (built in) and the JVM
 (with [kxml2](https://kxml.sourceforge.net/) or another implementation). Java 17+, no runtime dependency.
 
-> **Status: early release (0.x).** The API was redesigned in 0.2.0 (see [the migration notes](docs/migration.md)) and may still change
-> before 1.0. It is a small tool, and it is not meant to become an object mapper.
+> **Status: stable (1.0).** The public API (everything in `io.github.pcmnac.xpull`) follows [Semantic Versioning](https://semver.org/):
+> no breaking change before 2.0. It was redesigned for 1.0 (see [the migration notes](docs/migration.md)). It is a small tool, and it is
+> not meant to become an object mapper.
 
 ## 30 seconds
 
@@ -68,7 +69,7 @@ On Maven Central:
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>xpull</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 

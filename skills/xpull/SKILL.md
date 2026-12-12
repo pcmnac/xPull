@@ -12,7 +12,7 @@ Declare the tags you want, call `XPull.parse`, read values from the `Result`. Ja
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>xpull</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
