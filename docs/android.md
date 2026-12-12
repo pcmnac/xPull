@@ -4,7 +4,7 @@ xPull started as an Android library, and Android is where `XmlPullParser` is par
 
 ```groovy
 dependencies {
-    implementation 'io.github.pcmnac:xpull:0.2.0'
+    implementation 'io.github.pcmnac:xpull:1.0.0'
 }
 ```
 
