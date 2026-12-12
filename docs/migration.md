@@ -1,9 +1,9 @@
-# Migrating from the 0.1 API to 0.2
+# Migrating from the 0.1 API to 1.0
 
 0.1 was never released to Maven Central; it lived in this repository since 2013 (an Android project, package `com.google.code.xpull`).
-0.2 is a redesign of the API, with new coordinates and a new package.
+1.0 is a redesign of the API, with new coordinates and a new package.
 
-| 0.1 | 0.2 |
+| 0.1 | 1.0 |
 | --- | --- |
 | `com.github.pcmnac:xpull` (not published) | `io.github.pcmnac:xpull` |
 | package `com.google.code.xpull` | package `io.github.pcmnac.xpull` (`SafeParsers` moved from `.util` to the root package) |

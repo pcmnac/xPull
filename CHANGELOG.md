@@ -5,7 +5,9 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-12
+## [1.0.0] - 2026-12-12
+
+First release on Maven Central. From here on the public API follows Semantic Versioning.
 
 ### Changed
 
