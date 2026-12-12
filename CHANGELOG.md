@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Changed
+
+- **Breaking, a redesigned API** ([ADR 0005](docs/adr/0005-redesigned-api-immutable-tags-and-result.md), [migration notes](docs/migration.md)):
+  immutable `Tag`s with factory methods, a typed `Result`, a `TagParser` functional interface, `Order.ANY` (default) and `Order.SEQUENCE`,
+  matching by direct child with explicit paths (`"servers/server"`), strict dates, whitespace-tolerant numbers.
+- **Breaking, new coordinates and package:** `io.github.pcmnac:xpull`, `io.github.pcmnac.xpull` (was `com.github.pcmnac` and `com.google.code.xpull`).
+- Java 17 (was 21); CI runs 17 and 21.
+- `XPullException` (an `XmlPullParserException`) reports a missing required tag or a bad value with the line and column.
+
+### Added
+
+- `Attributes` helpers, `Tag.inNamespace` and namespace-aware `SafeParsers` overloads, `Tag.localDate` and `Tag.instant`.
+- `XPull.parse` moves to the root element when the parser has not started.
