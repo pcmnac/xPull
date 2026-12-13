@@ -5,6 +5,7 @@
 [![CI](https://github.com/pcmnac/xPull/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/xPull/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/xpull)](https://central.sonatype.com/artifact/io.github.pcmnac/xpull)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/pcmnac/xPull/badge)](https://scorecard.dev/viewer/?uri=github.com/pcmnac/xPull)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18094/badge)](https://www.bestpractices.dev/projects/18094)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Java 17+](https://img.shields.io/badge/java-17%2B-blue.svg)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
